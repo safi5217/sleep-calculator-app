@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sleep Calculator – Find Perfect Bedtime & Wake Time</title>
+
+<!-- SEO Meta -->
+<meta name="description" content="Sleep Calculator helps you find the perfect time to sleep and wake up using natural sleep cycles. Improve your sleep quality today.">
+<meta name="keywords" content="sleep calculator, sleep cycle, bedtime calculator, wake up time, sleep tracker">
+<meta name="author" content="Sleep Calculator App">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Sleep Calculator App">
+<meta property="og:description" content="Find your perfect sleep cycle and wake up refreshed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="">
+<meta property="og:image" content="">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background: #1e3a8a;
+    color: white;
+}
+
+/* WAVE BACKGROUND */
+.wave {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: -1;
+}
+
+.wave svg {
+    display: block;
+    width: 200%;
+    height: 200px;
+    animation: waveMove 10s linear infinite;
+}
+
+@keyframes waveMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.hero h1 {
+    font-size: 48px;
+}
+
+.hero p {
+    color: #dbeafe;
+}
+
+/* CARD */
+.card {
+    background: white;
+    color: #111;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.result {
+    margin-top: 20px;
+}
+
+.result div {
+    background: #eff6ff;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* CTA */
+.cta {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.cta a {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #ff6a00;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #bfdbfe;
+}
+</style>
+
+<!-- SCHEMA (SEO BOOST) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Sleep Calculator",
+  "operatingSystem": "Android",
+  "applicationCategory": "HealthApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://play.google.com/store/apps/details?id=com.malik.sleepcalculator",
+  "description": "Sleep Calculator helps users find the best bedtime and wake-up time using sleep cycles."
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>Sleep Calculator</h1>
+    <p>Find the perfect time to sleep and wake up refreshed</p>
+</div>
+
+<div class="card">
+
+    <h2>Sleep Time Calculator</h2>
+
+    <select id="mode">
+        <option value="sleep">I want to go to bed at</option>
+        <option value="wake">I want to wake up at</option>
+    </select>
+
+    <input type="time" id="time">
+
+    <button onclick="calculateSleep()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<div class="cta">
+    <h2>Get Full Experience on Mobile</h2>
+    <p>Smart alarm, sleep tracking & more</p>
+    <a href="https://play.google.com/store/apps/details?id=com.malik.sleepcalculator&hl=en" target="_blank">
+        Download App
+    </a>
+</div>
+
+<div class="footer">
+    © 2026 Sleep Calculator App
+</div>
+
+<!-- WAVE SVG -->
+<div class="wave">
+<svg viewBox="0 0 1440 320">
+<path fill="#2563eb" fill-opacity="1"
+d="M0,224L80,218.7C160,213,320,203,480,186.7C640,171,800,149,960,160C1120,171,1280,213,1360,234.7L1440,256V320H0Z">
+</path>
+</svg>
+</div>
+
+<script>
+function calculateSleep() {
+    const mode = document.getElementById("mode").value;
+    const timeInput = document.getElementById("time").value;
+    const resultDiv = document.getElementById("result");
+
+    if (!timeInput) {
+        resultDiv.innerHTML = "<p>Please select time</p>";
+        return;
+    }
+
+    let [hours, minutes] = timeInput.split(":").map(Number);
+    let base = new Date();
+    base.setHours(hours);
+    base.setMinutes(minutes);
+
+    let results = [];
+
+    for (let i = 6; i >= 1; i--) {
+        let sleepTime = new Date(base);
+        let cycleMinutes = (i * 90) + 15;
+
+        if (mode === "sleep") {
+            sleepTime.setMinutes(base.getMinutes() + cycleMinutes);
+        } else {
+            sleepTime.setMinutes(base.getMinutes() - cycleMinutes);
+        }
+
+        results.push(formatTime(sleepTime));
+    }
+
+    resultDiv.innerHTML = "<h3>Recommended Times:</h3>" +
+        results.map(t => `<div>${t}</div>`).join("");
+}
+
+function formatTime(date) {
+    let h = date.getHours();
+    let m = date.getMinutes();
+    let ampm = h >= 12 ? 'PM' : 'AM';
+
+    h = h % 12 || 12;
+    m = m < 10 ? '0' + m : m;
+
+    return `${h}:${m} ${ampm}`;
+}
+</script>
+
+</body>
+</html>
